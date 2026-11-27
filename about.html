@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q&A - Sick Lovely Beasts ~Rewrite Diary~</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+* {
+    font-family: 'DotGothic16', monospace, sans-serif;
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+body {
+    background-color: #161022;
+    background-image:
+        radial-gradient(circle at 50% 30%, #31214a 0%, #120c1d 80%),
+        linear-gradient(rgba(255, 0, 128, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 3px;
+    background-attachment: fixed;
+    color: #d1b3e0;
+    padding: 20px 10px 40px;
+    position: relative;
+}
+
+/* 走査線 */
+body::before {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(255, 0, 127, 0.05) 50%),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.02), rgba(255, 0, 127, 0.03), rgba(0, 0, 255, 0.02));
+    z-index: 999;
+    background-size: 100% 3px, 4px 100%;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+/* 画面の微弱な横ノイズ（歪みなし） */
+body::after {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: rgba(120, 40, 100, 0.06);
+    opacity: 0;
+    z-index: 1000;
+    pointer-events: none;
+    animation: screen-noise 5s infinite;
+}
+
+@keyframes screen-noise {
+    0%, 92%, 96% { opacity: 0; filter: hue-rotate(0deg); }
+    93% { opacity: 0.35; filter: hue-rotate(15deg); }
+    94% { opacity: 0.15; }
+    95% { opacity: 0.3; filter: hue-rotate(-15deg); }
+    97% { opacity: 0.1; }
+}
+
+.container {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    background-color: rgba(26, 19, 36, 0.92);
+    border: 2px solid #ff4da6;
+    padding: 15px 12px;
+    box-shadow: 0 0 20px rgba(255, 77, 166, 0.25), inset 0 0 15px rgba(0, 240, 255, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+/* 挨拶：横にうねうね・ちらつき演出 */
+.welcome-msg {
+    font-size: 0.68rem;
+    color: #ff80bf;
+    margin-bottom: 6px;
+    letter-spacing: 1.5px;
+    text-align: center;
+    opacity: 0.85;
+    text-shadow: 0 0 5px rgba(255, 0, 127, 0.8), 0 0 10px rgba(0, 240, 255, 0.4);
+    animation: text-sway 4s ease-in-out infinite, text-flicker 3s infinite;
+}
+
+@keyframes text-sway {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+}
+
+@keyframes text-flicker {
+    0%, 100% { opacity: 0.85; text-shadow: 0 0 5px rgba(255, 0, 127, 0.8); }
+    50% { opacity: 0.35; text-shadow: 0 0 1px rgba(255, 0, 127, 0.2); }
+    52% { opacity: 0.95; text-shadow: 0 0 8px rgba(0, 240, 255, 0.9), 0 0 4px rgba(255, 0, 127, 0.9); }
+    54% { opacity: 0.45; text-shadow: 0 0 2px rgba(255, 0, 127, 0.4); }
+}
+
+h1 {
+    font-size: 0.88rem;
+    color: #00f0ff;
+    background: rgba(45, 26, 64, 0.8);
+    border-top: 1px dashed #ff4da6;
+    border-bottom: 1px dashed #ff4da6;
+    padding: 6px;
+    margin: 0 0 12px;
+    text-align: center;
+    letter-spacing: 1px;
+    text-shadow: 0 0 6px rgba(0, 240, 255, 0.7);
+    animation: title-jitter 6s ease-in-out infinite;
+}
+
+@keyframes title-jitter {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+}
+
+.label-tag {
+    display: inline-block;
+    background: rgba(255, 77, 166, 0.2);
+    color: #ff80bf;
+    font-size: 0.72rem;
+    padding: 2px 10px;
+    border-left: 3px solid #00f0ff;
+    margin: 10px 0 8px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 3px rgba(255, 77, 166, 0.5);
+}
+
+.qa-box {
+    background: #251d38;
+    border: 1px solid #ff4da6;
+    padding: 8px;
+    margin-bottom: 8px;
+    box-shadow: inset 0 0 5px rgba(0, 240, 255, 0.15);
+    text-align: left;
+    font-size: 0.72rem;
+    line-height: 1.55;
+}
+
+.qa-q {
+    color: #00f0ff;
+    font-weight: bold;
+    border-bottom: 1px dotted #553573;
+    padding-bottom: 4px;
+    margin-bottom: 5px;
+}
+
+.qa-a {
+    color: #d1b3e0;
+}
+
+.qa-a p {
+    margin: 0 0 6px;
+}
+
+.qa-a p:last-child {
+    margin-bottom: 0;
+}
+
+.highlight-pink {
+    color: #ff80bf;
+    font-weight: bold;
+}
+
+.retro-link {
+    color: #00ffcc;
+    font-weight: bold;
+    text-decoration: underline;
+    display: inline-block;
+    margin-top: 2px;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.retro-link:hover {
+    background: #ff4da6;
+    color: #fff;
+    transform: translateX(3px);
+}
+
+.warning-box {
+    background: rgba(40, 15, 35, 0.85);
+    border: 1px dashed #ff4da6;
+    padding: 8px;
+    margin: 12px 0;
+    font-size: 0.7rem;
+    line-height: 1.55;
+    text-align: left;
+}
+
+.warning-title {
+    color: #ff4da6;
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 1px dotted #ff4da6;
+    padding-bottom: 3px;
+    margin-bottom: 6px;
+}
+
+.warning-list {
+    margin: 4px 0 8px;
+    padding-left: 16px;
+    color: #ff80bf;
+}
+
+.back-btn-wrap {
+    text-align: center;
+    margin: 14px 0 6px;
+}
+
+.back-btn {
+    display: inline-block;
+    background: #32254a;
+    color: #00ffcc;
+    font-weight: bold;
+    padding: 6px 20px;
+    text-decoration: underline;
+    border: 1px solid #ff4da6;
+    font-size: 0.75rem;
+    transition: background 0.2s, color 0.2s;
+}
+
+.back-btn:hover {
+    background: #ff4da6;
+    color: #fff;
+}
+
+.footer {
+    margin-top: 12px;
+    font-size: 0.65rem;
+    border-top: 1px dashed #ff4da6;
+    padding-top: 8px;
+    text-align: center;
+    color: #ff80bf;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="welcome-msg">…あそぶときの おやくそく…</div>
+<h1>Q&amp;A / ご注意</h1>
+<div style="text-align:center"><span class="label-tag">◇ 質問集 ◇</span></div>
+
+<div class="qa-box">
+<div class="qa-q">Q. 対応機種・推奨環境は？</div>
+<div class="qa-a">
+<p>PC・スマートフォンのどちらでもブラウザ上で動作します。</p>
+<p>ただし、<span class="highlight-pink">縦画面でのプレイを想定</span>しているため、<span class="highlight-pink">スマートフォンでのプレイを推奨</span>しております。</p>
+<p>また、プレイにはインターネット環境が必要です。通信が不安定な場所では正常に動作しないことがあるため、できるだけ<span class="highlight-pink">通信環境の良好な場所</span>でお楽しみください。</p>
+</div>
+</div>
+
+<div class="qa-box">
+<div class="qa-q">Q. プレイ料金はかかりますか？</div>
+<div class="qa-a">
+<p><span class="highlight-pink">無料</span>でお楽しみいただけます。</p>
+<p>もし本作を気に入っていただけましたら、下記よりご支援をいただけますと制作の励みになります。</p>
+<p>▶ <a href="https://sikulabi.booth.pm/items/8178440" target="_blank" class="retro-link">BOOTH支援ページ</a></p>
+</div>
+</div>
+
+<div class="qa-box">
+<div class="qa-q">Q. セーブデータはどこに保存されますか？</div>
+<div class="qa-a">
+<p>セーブデータは<span class="highlight-pink">お使いの端末（ブラウザ内）</span>に保存されます。</p>
+<p>ブラウザのキャッシュ削除・履歴のクリア・シークレットモードでのプレイ・機種変更などを行うとデータが消失しますのでご注意ください。</p>
+<p>サーバー等でのデータ管理を行っていないため、<span class="highlight-pink">一度消えてしまったデータの復旧は運営側では一切対応いたしかねます。</span>あらかじめご了承ください。</p>
+</div>
+</div>
+
+<div class="qa-box">
+<div class="qa-q">Q. 画面がうまく動かない時は？</div>
+<div class="qa-a">
+<p>大変お手数ですが、ブラウザの<span class="highlight-pink">「再読み込み（リロード）」</span>をお試しください。</p>
+<p>それでも改善しない場合は、下記の窓口より不具合のご報告をいただけますと幸いです。</p>
+</div>
+</div>
+
+<div class="qa-box">
+<div class="qa-q">Q. 二次創作や実況配信をしてもいい？</div>
+<div class="qa-a">
+<p>はい、問題ございません。SNSへのスクリーンショット投稿、動画配信、二次創作などはご自由にお楽しみください。</p>
+<p>二次創作タグ：<span class="highlight-pink">#しくらびFA</span></p>
+</div>
+</div>
+
+<div class="qa-box">
+<div class="qa-q">Q. お問い合わせ（不具合報告）について</div>
+<div class="qa-a">
+<p>不具合が発生した際は、こちらよりご連絡ください。</p>
+<p>▶ <a href="https://docs.google.com/forms/d/e/1FAIpQLSeWvdWQ0WxBhHY8sKARJaRfKFYuGkwvw_Y2jlchWpUXc_eY6g/viewform?usp=header" target="_blank" class="retro-link">不具合報告フォーム</a></p>
+<p>※現在、個別のゲーム攻略やご意見・ご要望への返信は行っておりません。<span class="highlight-pink">不具合のご報告のみ</span>受け付けておりますのでご了承ください。</p>
+</div>
+</div>
+
+<div class="warning-box">
+<div class="warning-title">⚠ プレイにあたっての注意 ⚠</div>
+<div>本作には、以下の表現・要素が含まれております（※アップデートにより今後追加される可能性があります）。</div>
+<ul class="warning-list">
+<li>対象年齢：17歳以上推奨</li>
+<li>含まれる要素：-</li>
+</ul>
+<div>
+本作はフィクションです。実在の人物・団体・事件等とは一切関係ありません。<br>
+<span class="highlight-pink">フィクションと現実の区別がつかない方、刺激の強い表現が苦手な方、また現在体調が優れない方はプレイをお控えください。</span><br><br>
+※本作のプレイにより損害が生じたりした場合でも、<span class="highlight-pink">制作者は一切の責任を負いかねます。</span>あらかじめご了承のうえ、ご自身の判断と責任でお楽しみください。
+</div>
+</div>
+
+<div class="back-btn-wrap">
+<a href="index.html" class="back-btn">◁ TOPへ戻る</a>
+</div>
+<div class="footer">Copyright (c) M.Suzuki All Rights Reserved.</div>
+</div>
+</body>
+</html>

@@ -290,7 +290,7 @@
         }
 
         .link-list a {
-            color: #0000ff;
+            color: #00ffcc;
             font-weight: bold;
             text-decoration: underline;
             padding: 6px 8px;
@@ -388,7 +388,8 @@
 <div class="container">
 
     <!-- 挨拶 -->
-    <div class="welcome-msg" id="dynamic-msg">…病み【きみ】と向き合う恋愛ADV…</div>
+    <div class="welcome-msg" id="dynamic-msg">…【<span id="kami-char">き</span>み】と向き合う恋愛ADV…</div>
+
 
     <!-- ヘッダータイトル -->
     <h1>Sick Lovely Beasts ~Rewrite Diary~</h1>
@@ -405,10 +406,13 @@
         </div>
     </div>
 
-    <!-- プレイボタン（準備中） -->
+    <!-- プレイボタン -->
     <div class="play-btn-wrap">
-        <span class="play-btn" id="play-btn-element">▷ 今すぐプレイ！（準備中）</span>
+        <a href="https://sikulabire.com" class="play-btn" id="play-btn-element" style="background: #ff4da6; color: #ffffff; border: 1px solid #00f0ff; cursor: pointer; text-decoration: underline; box-shadow: 0 0 12px rgba(255, 77, 166, 0.7);">
+            ▷ 今すぐプレイ！
+        </a>
     </div>
+
 
     <!-- リンク集 -->
     <div style="text-align: center;">
@@ -422,11 +426,20 @@
         </ul>
     </div>
 
-    <!-- 下部：不具合報告＆アンケート（準備中） -->
-    <div class="btn-group-area">
-        <span class="sub-btn">不具合報告（準備中）</span>
-        <span class="sub-btn">アンケート（準備中）</span>
+    <!-- 下部：Q&A・不具合報告＆アンケート -->
+    <div class="btn-group-area" style="flex-wrap: wrap;">
+        <a href="about.html" style="width: 100%; text-align: center; background: #32254a; color: #00ffcc; font-weight: bold; padding: 6px 4px; text-decoration: underline; border: 1px solid #ff4da6; font-size: 0.72rem; margin-bottom: 4px; display: block;">
+        Q&amp;A・ご注意
+        </a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeWvdWQ0WxBhHY8sKARJaRfKFYuGkwvw_Y2jlchWpUXc_eY6g/viewform?usp=sharing&ouid=100160844514652866676" target="_blank" style="flex: 1; text-align: center; background: #32254a; color: #00ffcc; font-weight: bold; padding: 5px 4px; text-decoration: underline; border: 1px solid #ff4da6; font-size: 0.7rem; cursor: pointer;">
+            不具合報告
+        </a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSd6fWKzw_7PI5I-lyQQ_uUyat4fUur-puP5mmGw0rrwJq4MUA/viewform?usp=sharing&ouid=100160844514652866676" target="_blank" style="flex: 1; text-align: center; background: #32254a; color: #00ffcc; font-weight: bold; padding: 5px 4px; text-decoration: underline; border: 1px solid #ff4da6; font-size: 0.7rem; cursor: pointer;">
+            アンケート
+        </a>
     </div>
+
+
 
     <!-- フッター情報 -->
     <div class="footer">
@@ -474,9 +487,9 @@
     /* -------------------------------------------------------------
        ★ 眩しくない暗転・闇ノイズ演出（JavaScript）
     ------------------------------------------------------------- */
-    const glitchOverlay = document.getElementById('glitch-overlay');
+        const glitchOverlay = document.getElementById('glitch-overlay');
     const dynamicMsg = document.getElementById('dynamic-msg');
-    const originalMsg = "…病み【きみ】と向き合う恋愛ADV…";
+    const originalMsgHTML = '…【<span id="kami-char">き</span>み】と向き合う恋愛ADV…';
     
     const eerieMsgs = [
         "…逃 げ ら れ な い…",
@@ -485,6 +498,27 @@
         "…み つ け た…",
         "…記憶が歪んでいく…"
     ];
+
+    // 「き」がたまに「病」になる演出
+    function flickerKami() {
+        const kamiEl = document.getElementById('kami-char');
+        if (kamiEl) {
+            kamiEl.innerText = '病';
+            kamiEl.style.color = '#00f0ff';
+            kamiEl.style.textShadow = '0 0 8px #00f0ff';
+
+            setTimeout(() => {
+                const currentEl = document.getElementById('kami-char');
+                if (currentEl) {
+                    currentEl.innerText = 'き';
+                    currentEl.style.color = '';
+                    currentEl.style.textShadow = '';
+                }
+            }, 180 + Math.random() * 250);
+        }
+        setTimeout(flickerKami, 2500 + Math.random() * 4500);
+    }
+    setTimeout(flickerKami, 2000);
 
     function triggerGlitch() {
         const offsetX = (Math.random() - 0.5) * 16;
@@ -495,7 +529,6 @@
         document.documentElement.style.setProperty('--gy', offsetY);
         document.documentElement.style.setProperty('--sk', skew);
 
-        // 白反転・明転を排除し、画面が暗く歪む仕様に変更
         document.body.classList.add('glitch-active');
         glitchOverlay.style.display = 'block';
 
@@ -509,7 +542,7 @@
         setTimeout(() => {
             document.body.classList.remove('glitch-active');
             glitchOverlay.style.display = 'none';
-            dynamicMsg.innerText = originalMsg;
+            dynamicMsg.innerHTML = originalMsgHTML;
         }, duration);
 
         const nextTime = 4000 + Math.random() * 8000;
@@ -523,7 +556,7 @@
     playBtn.addEventListener('click', () => {
         clickCount++;
         if (clickCount >= 3) {
-            clickCount = 0;
+                clickCount = 0;
             triggerGlitch();
         }
     });
